@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   Theme Variables (Tailwind v4)
+───────────────────────────────────────────── */
+@theme {
+  --color-primary-300: #fdba74;
+  --color-primary-500: #f97316;
+  --color-primary-600: #ea580c;
+
+  --shadow-btn: 0 4px 14px rgba(249, 115, 22, 0.25);
+  --shadow-btn-hover: 0 6px 20px rgba(249, 115, 22, 0.35);
+
+  --font-syne: 'Syne', sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ─────────────────────────────────────────────
+   Base Styles
+───────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-jakarta);
+  background-color: #fffbf5;
+  color: #1a1a2e;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─────────────────────────────────────────────
+   Scrollbar
+───────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff7f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f97316;
+  border-radius: 9999px;
+}
+
+/* ─────────────────────────────────────────────
+   Text Selection
+───────────────────────────────────────────── */
+::selection {
+  background: #f97316;
+  color: white;
+}
+
+/* ─────────────────────────────────────────────
+   Utility Classes
+───────────────────────────────────────────── */
+@layer utilities {
+  .font-syne {
+    font-family: var(--font-syne);
+  }
+
+  .font-jakarta {
+    font-family: var(--font-jakarta);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #f97316 0%, #facc15 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-green {
+    background: linear-gradient(135deg, #22c55e 0%, #84cc16 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-mesh {
+    background-image:
+      radial-gradient(at 40% 20%, hsla(28, 100%, 95%, 1) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsla(45, 100%, 94%, 1) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, hsla(20, 100%, 97%, 1) 0px, transparent 50%);
+  }
+
+  .card-hover {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(249, 115, 22, 0.18);
+  }
+
+  .btn-primary {
+    @apply bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-2xl
+           px-6 py-3 shadow-lg transition-all duration-200 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-orange-500 text-orange-500 hover:bg-orange-500
+           hover:text-white font-semibold rounded-2xl px-6 py-3
+           transition-all duration-200 active:scale-95;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-gray-900 leading-tight;
+    font-family: var(--font-syne);
+  }
+
+  .tag-badge {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wide;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Category Pills
+───────────────────────────────────────────── */
+.cat-pill {
+  @apply px-5 py-2.5 rounded-2xl font-semibold text-sm transition-all
+         duration-200 border-2 border-transparent cursor-pointer select-none;
+}
+
+.cat-pill-active {
+  @apply bg-orange-500 text-white border-orange-500 shadow-lg;
+}
+
+.cat-pill-inactive {
+  @apply bg-white text-gray-600 border-gray-200
+         hover:border-orange-300 hover:text-orange-500;
+}
+
+/* ─────────────────────────────────────────────
+   Skeleton Loading
+───────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0e8df 25%,
+    #ffe8d6 50%,
+    #f0e8df 75%
+  );
+
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Quantity Button
+───────────────────────────────────────────── */
+.qty-btn {
+  @apply w-8 h-8 rounded-full flex items-center justify-center
+         font-bold text-lg transition-all duration-150 active:scale-90;
+}
