@@ -1,171 +1,92 @@
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
 
-@import "tailwindcss";
-
-/* ─────────────────────────────────────────────
-   Theme Variables (Tailwind v4)
-───────────────────────────────────────────── */
 @theme {
-  --color-primary-300: #fdba74;
-  --color-primary-500: #f97316;
-  --color-primary-600: #ea580c;
-
-  --shadow-btn: 0 4px 14px rgba(249, 115, 22, 0.25);
-  --shadow-btn-hover: 0 6px 20px rgba(249, 115, 22, 0.35);
-
+  --color-primary-50: #fff7f0;
+  --color-primary-100: #ffede0;
+  --color-primary-200: #ffd4b8;
+  --color-primary-300: #ffb38a;
+  --color-primary-400: #ff8a4c;
+  --color-primary-500: #ff6b35;
+  --color-primary-600: #f04d15;
+  --color-primary-700: #c73a0e;
+  --color-primary-800: #a03010;
+  --color-primary-900: #832b12;
+  --color-secondary-50: #fffcf0;
+  --color-secondary-100: #fff8d6;
+  --color-secondary-200: #fff0a8;
+  --color-secondary-300: #ffe370;
+  --color-secondary-400: #ffd23c;
+  --color-secondary-500: #ffc23c;
+  --color-secondary-600: #f0a414;
+  --color-secondary-700: #c77f0a;
+  --color-secondary-800: #9e6410;
+  --color-secondary-900: #835114;
+  --color-cream: #fffbf5;
+  --color-hotred: #ff4757;
+  --color-freshgreen: #4caf50;
   --font-syne: 'Syne', sans-serif;
   --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+  --shadow-card: 0 4px 24px rgb(255 107 53 / 10%);
+  --shadow-card-hover: 0 12px 40px rgb(255 107 53 / 22%);
+  --shadow-btn: 0 4px 18px rgb(255 107 53 / 40%);
+  --shadow-btn-hover: 0 8px 28px rgb(255 107 53 / 55%);
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-float-delay: float 3s ease-in-out 1.5s infinite;
+  --animate-spin-slow: spin-slow 8s linear infinite;
+  --animate-shimmer: shimmer 1.5s linear infinite;
 }
 
-/* ─────────────────────────────────────────────
-   Base Styles
-───────────────────────────────────────────── */
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html { scroll-behavior: smooth; }
 
-body {
-  font-family: var(--font-jakarta);
-  background-color: #fffbf5;
-  color: #1a1a2e;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ─────────────────────────────────────────────
-   Scrollbar
-───────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #fff7f0;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #f97316;
-  border-radius: 9999px;
-}
-
-/* ─────────────────────────────────────────────
-   Text Selection
-───────────────────────────────────────────── */
-::selection {
-  background: #f97316;
-  color: white;
-}
-
-/* ─────────────────────────────────────────────
-   Utility Classes
-───────────────────────────────────────────── */
-@layer utilities {
-  .font-syne {
-    font-family: var(--font-syne);
-  }
-
-  .font-jakarta {
+  body {
+    background-color: var(--color-cream);
+    color: #1a1a2e;
     font-family: var(--font-jakarta);
+    -webkit-font-smoothing: antialiased;
   }
 
-  .text-gradient {
-    background: linear-gradient(135deg, #f97316 0%, #facc15 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .text-gradient-green {
-    background: linear-gradient(135deg, #22c55e 0%, #84cc16 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .bg-mesh {
-    background-image:
-      radial-gradient(at 40% 20%, hsla(28, 100%, 95%, 1) 0px, transparent 50%),
-      radial-gradient(at 80% 0%, hsla(45, 100%, 94%, 1) 0px, transparent 50%),
-      radial-gradient(at 0% 50%, hsla(20, 100%, 97%, 1) 0px, transparent 50%);
-  }
-
-  .card-hover {
-    transition:
-      transform 0.25s ease,
-      box-shadow 0.25s ease;
-  }
-
-  .card-hover:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 40px rgba(249, 115, 22, 0.18);
-  }
-
-  .btn-primary {
-    @apply bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-2xl
-           px-6 py-3 shadow-lg transition-all duration-200 active:scale-95;
-  }
-
-  .btn-outline {
-    @apply border-2 border-orange-500 text-orange-500 hover:bg-orange-500
-           hover:text-white font-semibold rounded-2xl px-6 py-3
-           transition-all duration-200 active:scale-95;
-  }
-
-  .section-title {
-    @apply text-3xl md:text-4xl font-bold text-gray-900 leading-tight;
-    font-family: var(--font-syne);
-  }
-
-  .tag-badge {
-    @apply text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wide;
-  }
+  ::selection { background: var(--color-primary-500); color: white; }
 }
 
-/* ─────────────────────────────────────────────
-   Category Pills
-───────────────────────────────────────────── */
-.cat-pill {
-  @apply px-5 py-2.5 rounded-2xl font-semibold text-sm transition-all
-         duration-200 border-2 border-transparent cursor-pointer select-none;
+@layer components {
+  .page-container { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: 1rem; }
+  .section-container { margin-inline: auto; width: 100%; max-width: 80rem; padding: 4rem 1rem; }
+  @media (min-width: 40rem) { .page-container, .section-container { padding-inline: 1.5rem; } }
+  @media (min-width: 64rem) { .page-container, .section-container { padding-inline: 2rem; } .section-container { padding-block: 6rem; } }
+  .section-heading { @apply font-syne text-3xl font-bold leading-tight text-gray-900 md:text-4xl; }
+  .ui-card { @apply rounded-3xl bg-white shadow-card; }
+  .ui-input { @apply w-full rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-800 outline-none transition-all placeholder:text-gray-400 focus:border-primary-400 focus:ring-2 focus:ring-primary-100; }
+  .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 1rem; padding: .75rem 1.5rem; font-weight: 600; transition: all .2s; }
+  .ui-button:active { transform: scale(.95); }
+  .ui-button-primary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 1rem; padding: .75rem 1.5rem; font-weight: 600; background: var(--color-primary-500); color: white; box-shadow: var(--shadow-btn); transition: all .2s; }
+  .ui-button-primary:hover { background: var(--color-primary-600); box-shadow: var(--shadow-btn-hover); }
+  .ui-button-outline { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 2px solid var(--color-primary-500); border-radius: 1rem; padding: .75rem 1.5rem; font-weight: 600; color: var(--color-primary-500); transition: all .2s; }
+  .ui-button-outline:hover { background: var(--color-primary-500); color: white; }
+  .text-gradient { background: linear-gradient(135deg, #f97316, #facc15); background-clip: text; color: transparent; }
+  .text-gradient-green { background: linear-gradient(135deg, #22c55e, #84cc16); background-clip: text; color: transparent; }
+  .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+  .card-hover:hover { transform: translateY(-6px); box-shadow: var(--shadow-card-hover); }
+  .cat-pill { @apply cursor-pointer select-none rounded-2xl border-2 border-transparent px-5 py-2.5 text-sm font-semibold transition-all duration-200; }
+  .cat-pill-active { @apply border-primary-500 bg-primary-500 text-white shadow-lg; }
+  .cat-pill-inactive { @apply border-gray-200 bg-white text-gray-600 hover:border-primary-300 hover:text-primary-500; }
+  .tag-badge { @apply rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide; }
+  .qty-btn { @apply flex h-8 w-8 items-center justify-center rounded-full text-lg font-bold transition-all duration-150 active:scale-90; }
 }
 
-.cat-pill-active {
-  @apply bg-orange-500 text-white border-orange-500 shadow-lg;
+@layer utilities {
+  .bg-mesh { background-image: radial-gradient(at 40% 20%, hsl(28 100% 95%) 0, transparent 50%), radial-gradient(at 80% 0%, hsl(45 100% 94%) 0, transparent 50%), radial-gradient(at 0% 50%, hsl(20 100% 97%) 0, transparent 50%); }
+  .skeleton { background: linear-gradient(90deg, #f0e8df 25%, #ffe8d6 50%, #f0e8df 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
 }
 
-.cat-pill-inactive {
-  @apply bg-white text-gray-600 border-gray-200
-         hover:border-orange-300 hover:text-orange-500;
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-primary-50); }
+::-webkit-scrollbar-thumb { background: #f97316; border-radius: 9999px; }
 
-/* ─────────────────────────────────────────────
-   Skeleton Loading
-───────────────────────────────────────────── */
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    #f0e8df 25%,
-    #ffe8d6 50%,
-    #f0e8df 75%
-  );
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes spin-slow { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-/* ─────────────────────────────────────────────
-   Quantity Button
-───────────────────────────────────────────── */
-.qty-btn {
-  @apply w-8 h-8 rounded-full flex items-center justify-center
-         font-bold text-lg transition-all duration-150 active:scale-90;
-}

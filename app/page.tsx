@@ -1,11 +1,11 @@
-import Navbar            from '@/components/Navbar';
-import Hero              from '@/components/Hero';
-import FeaturedFoods     from '@/components/FeaturedFoods';
-import BestDrinks        from '@/components/BestDrinks';
-import WhyChooseUs       from '@/components/WhyChooseUs';
-import CustomerReviews   from '@/components/CustomerReviews';
-import NewsletterCTA     from '@/components/NewsletterCTA';
-import Footer            from '@/components/Footer';
+import Navbar            from '@/app/shared/components/layout/Navbar';
+import Hero              from '@/app/shared/components/home/Hero';
+import FeaturedFoods     from '@/app/shared/components/home/FeaturedFoods';
+import BestDrinks        from '@/app/shared/components/home/BestDrinks';
+import WhyChooseUs       from '@/app/shared/components/home/WhyChooseUs';
+import CustomerReviews   from '@/app/shared/components/home/CustomerReviews';
+import NewsletterCTA     from '@/app/shared/components/home/NewsletterCTA';
+import Footer            from '@/app/shared/components/layout/Footer';
 
 export default function HomePage() {
   return (
@@ -21,3 +21,4 @@ export default function HomePage() {
     </main>
   );
 }
+

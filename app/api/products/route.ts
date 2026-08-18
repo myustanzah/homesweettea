@@ -2,7 +2,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 // import { PrismaClient } from '@prisma/client'
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/app/shared/lib/prisma';
 
 
 
@@ -66,9 +66,7 @@ export async function GET(req: NextRequest) {
     /**
      * Build Filters
      */
-    const whereClause: any = {
-      AND: [],
-    }
+    const whereClause = { AND: [] as Record<string, unknown>[] }
 
     /**
      * Search
@@ -182,6 +180,51 @@ export async function GET(req: NextRequest) {
       {
         status: 500,
       }
+    )
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json()
+
+    const { name, description, price, stock, categoryId } = body
+
+    if (!name || !description || !price || !stock || !categoryId) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: 'Missing required fields',
+        },
+        { status: 400 }
+      )
+    }
+
+    const product = await prisma.products.create({
+      data: {
+        name,
+        description,
+        price,
+        stock,
+        categoryId,
+      },
+    })
+
+    return NextResponse.json(
+      {
+        success: true,
+        data: product,
+      },
+      { status: 201 }
+    )
+  } catch (error) {
+    console.error('CREATE_PRODUCT_ERROR', error)
+    return NextResponse.json(
+      {
+        success: false,
+        message: 'Internal server error',
+      },
+      { status: 500 }
     )
   }
 }
